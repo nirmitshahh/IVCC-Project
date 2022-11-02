@@ -2,6 +2,7 @@
 #include <string>
 #include <vector>
 #include <sstream>
+#include <fstream>
 using namespace std;
 
 // class to store documents
@@ -34,18 +35,45 @@ public:
     vector<int> search(string query) {
         vector<int> results;
         
+        // make query lowercase
+        string lowerQuery = "";
+        for (char c : query) {
+            lowerQuery += tolower(c);
+        }
+        
         for (int i = 0; i < documents.size(); i++) {
-            // convert to lowercase for search
-            string docContent = documents[i].content;
-            string lowerQuery = query;
+            // make document content lowercase too
+            string docContent = "";
+            for (char c : documents[i].content) {
+                docContent += tolower(c);
+            }
             
-            // simple check
-            if (docContent.find(query) != string::npos) {
+            // check if query is in document
+            if (docContent.find(lowerQuery) != string::npos) {
                 results.push_back(documents[i].id);
             }
         }
         
         return results;
+    }
+    
+    // read document from file
+    bool loadDocumentFromFile(string filename, int docId) {
+        ifstream file(filename);
+        if (!file.is_open()) {
+            return false;
+        }
+        
+        string content = "";
+        string line;
+        while (getline(file, line)) {
+            content += line + " ";
+        }
+        file.close();
+        
+        Document doc(docId, content);
+        addDocument(doc);
+        return true;
     }
     
     int getDocCount() {
