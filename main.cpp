@@ -1,106 +1,59 @@
 #include <iostream>
-#include <string>
 #include <vector>
+#include <string>
+#include <map>
+#include <algorithm>
 #include <sstream>
 #include <fstream>
+#include "search_engine.h"
+
 using namespace std;
 
-// class to store documents
-class Document {
-public:
-    string content;
-    int id;
-    
-    Document() {
-        id = 0;
-    }
-    
-    Document(int docId, string text) {
-        id = docId;
-        content = text;
-    }
-};
-
-// search engine class
-class SearchEngine {
-private:
-    vector<Document> documents;
-    
-public:
-    void addDocument(Document doc) {
-        documents.push_back(doc);
-    }
-    
-    // basic search - just checks if word is in document
-    vector<int> search(string query) {
-        vector<int> results;
-        
-        // make query lowercase
-        string lowerQuery = "";
-        for (char c : query) {
-            lowerQuery += tolower(c);
-        }
-        
-        for (int i = 0; i < documents.size(); i++) {
-            // make document content lowercase too
-            string docContent = "";
-            for (char c : documents[i].content) {
-                docContent += tolower(c);
-            }
-            
-            // check if query is in document
-            if (docContent.find(lowerQuery) != string::npos) {
-                results.push_back(documents[i].id);
-            }
-        }
-        
-        return results;
-    }
-    
-    // read document from file
-    bool loadDocumentFromFile(string filename, int docId) {
-        ifstream file(filename);
-        if (!file.is_open()) {
-            return false;
-        }
-        
-        string content = "";
-        string line;
-        while (getline(file, line)) {
-            content += line + " ";
-        }
-        file.close();
-        
-        Document doc(docId, content);
-        addDocument(doc);
-        return true;
-    }
-    
-    int getDocCount() {
-        return documents.size();
-    }
-};
-
 int main() {
-    cout << "Search Engine Project" << endl;
-    cout << "Starting..." << endl;
-    
     SearchEngine engine;
     
-    // test documents
-    Document doc1(1, "hello world this is a test");
-    Document doc2(2, "c++ programming is fun");
-    Document doc3(3, "data structures are important");
+    cout << "=== In-Memory Search Engine ===" << endl;
+    cout << "Commands: add, search, list, quit" << endl;
     
-    engine.addDocument(doc1);
-    engine.addDocument(doc2);
-    engine.addDocument(doc3);
-    
-    cout << "Added " << engine.getDocCount() << " documents" << endl;
-    
-    // test search
-    vector<int> results = engine.search("hello");
-    cout << "Found " << results.size() << " results" << endl;
+    string command;
+    while (true) {
+        cout << "\n> ";
+        cin >> command;
+        
+        if (command == "quit" || command == "q") {
+            cout << "Bye!" << endl;
+            break;
+        }
+        else if (command == "add") {
+            string doc;
+            cout << "Enter document text: ";
+            cin.ignore(); // clear buffer
+            getline(cin, doc);
+            engine.addDocument(doc);
+            cout << "Document added!" << endl;
+        }
+        else if (command == "search") {
+            string query;
+            cout << "Enter search query: ";
+            cin.ignore();
+            getline(cin, query);
+            vector<int> results = engine.search(query);
+            if (results.empty()) {
+                cout << "No results found." << endl;
+            } else {
+                cout << "Found " << results.size() << " result(s):" << endl;
+                for (int id : results) {
+                    cout << "  Document " << id << endl;
+                }
+            }
+        }
+        else if (command == "list") {
+            engine.listAll();
+        }
+        else {
+            cout << "Unknown command. Try: add, search, list, quit" << endl;
+        }
+    }
     
     return 0;
 }
