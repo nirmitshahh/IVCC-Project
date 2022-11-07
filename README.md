@@ -1,0 +1,25 @@
+# IVCC Search Engine Project
+
+This is my project for my intro C++ data structures class. We had to build an in-memory search engine.
+
+## What it does
+
+You can add documents and then search for them. It uses an inverted index (I think that's what it's called) to store words and which documents contain them.
+
+## How to build
+
+Just run `make` in the terminal. Then run `./search_engine`
+
+## How to use
+
+- `add` - add a new document
+- `search` - search for documents containing your query words
+- `list` - show all documents
+- `quit` - exit the program
+
+## Notes
+
+This was kind of hard to figure out at first but I think it works now. The search finds documents that contain all the words in your query.
+
+Let me know if you find any bugs!
+
