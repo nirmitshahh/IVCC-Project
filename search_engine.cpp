@@ -89,11 +89,12 @@ vector<int> SearchEngine::search(const string& query) {
 
 void SearchEngine::listAll() {
     cout << "\nAll documents:" << endl;
-    for (size_t i = 0; i < documents.size(); i++) {
-        cout << "[" << i << "] " << documents[i] << endl;
-    }
     if (documents.empty()) {
         cout << "(no documents yet)" << endl;
+        return;
+    }
+    for (size_t i = 0; i < documents.size(); i++) {
+        cout << "[" << i << "] " << documents[i] << endl;
     }
 }
 
