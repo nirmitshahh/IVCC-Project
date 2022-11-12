@@ -1,0 +1,5 @@
+sample documents for testing
+this is a test document
+another test document
+search engine test
+
