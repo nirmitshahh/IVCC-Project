@@ -1,0 +1,5 @@
+*.o
+search_engine
+*.exe
+.DS_Store
+
