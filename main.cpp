@@ -37,6 +37,10 @@ int main() {
             cout << "Enter search query: ";
             cin.ignore();
             getline(cin, query);
+            if (query.empty()) {
+                cout << "Please enter a search query." << endl;
+                continue;
+            }
             vector<int> results = engine.search(query);
             if (results.empty()) {
                 cout << "No results found." << endl;
