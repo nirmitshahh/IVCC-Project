@@ -32,6 +32,10 @@ vector<string> SearchEngine::splitWords(const string& text) {
 }
 
 void SearchEngine::addDocument(const string& doc) {
+    if (doc.empty()) {
+        return;  // don't add empty documents
+    }
+    
     int docId = documents.size();
     documents.push_back(doc);
     
