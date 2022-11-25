@@ -14,6 +14,7 @@ int main() {
     
     cout << "=== In-Memory Search Engine ===" << endl;
     cout << "Commands: add, search, list, quit" << endl;
+    cout << "Type 'quit' or 'q' to exit" << endl;
     
     string command;
     while (true) {
