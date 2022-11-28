@@ -10,7 +10,7 @@ using namespace std;
 class SearchEngine {
 private:
     vector<string> documents;  // store all documents
-    map<string, vector<int>> index;  // word -> document IDs
+    map<string, vector<int>> index;  // word -> document IDs that contain it
     
     // helper function to split string into words
     vector<string> splitWords(const string& text);
