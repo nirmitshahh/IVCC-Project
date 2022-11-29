@@ -1,7 +1,7 @@
 CXX = g++
 CXXFLAGS = -std=c++11 -Wall
 
-# target
+# build the search engine
 search_engine: main.o search_engine.o
 	$(CXX) $(CXXFLAGS) -o search_engine main.o search_engine.o
 
