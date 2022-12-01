@@ -7,7 +7,7 @@
 using namespace std;
 
 SearchEngine::SearchEngine() {
-    // constructor - nothing to do really
+    // constructor - initialize empty
 }
 
 vector<string> SearchEngine::splitWords(const string& text) {
